@@ -57,6 +57,24 @@ app.use((err, _req, res, _next) => {
   });
 });
 
+// Say out loud when a production deploy is missing a value the site needs.
+if (process.env.NODE_ENV === 'production') {
+  if (!process.env.CORS_ORIGIN) {
+    console.warn('[api] CORS_ORIGIN is not set. The live site will get CORS errors.');
+  }
+  if (!process.env.DATABASE_URL) {
+    console.warn('[api] DATABASE_URL is not set. The API will use a local database.');
+  }
+  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    console.warn('[api] Supabase keys are not set. Uploads will use the local disk.');
+  }
+  const weakSecret =
+    !process.env.JWT_SECRET || process.env.JWT_SECRET === 'dev-only-change-me-shaivika-labs';
+  if (weakSecret && (process.env.AUTH_PROVIDER || 'local').toLowerCase() !== 'supabase') {
+    console.warn('[api] JWT_SECRET is not set. Set a long random value before local auth goes live.');
+  }
+}
+
 const port = Number(process.env.API_PORT) || Number(process.env.PORT) || 4100;
 // Hosts such as Render, Railway and Fly need the server to listen on all interfaces.
 // Locally we stay on 127.0.0.1. Set API_HOST to override.

@@ -3,7 +3,19 @@ import 'dotenv/config';
 import bcrypt from 'bcryptjs';
 import { newId as id, pool } from '../src/db.js';
 
-const PASSWORD = 'shaivika@123';
+// Demo password comes from the environment. There is no default.
+const PASSWORD = process.env.SEED_PASSWORD || '';
+
+// The seed deletes every row in every table, so it must never touch a live database.
+if (process.env.NODE_ENV === 'production') {
+  console.error('[seed] refused: NODE_ENV is production. This script deletes all data.');
+  process.exit(1);
+}
+if (PASSWORD.length < 8) {
+  console.error('[seed] refused: set SEED_PASSWORD with at least 8 characters.');
+  console.error('[seed] example: SEED_PASSWORD="demo-pass-123" npm run db:seed');
+  process.exit(1);
+}
 const hash = await bcrypt.hash(PASSWORD, 10);
 const now = new Date();
 const days = (n) => new Date(now.getTime() + n * 86400000).toISOString();
@@ -585,7 +597,7 @@ try {
   await pool.query('COMMIT');
   console.log('[seed] demo data loaded.');
   console.log(
-    `[seed] accounts: ${useSupabaseAuth ? 'Supabase Auth' : 'local users table'} · sign in with admin@shaivika.dev / ${PASSWORD}`,
+    `[seed] accounts: ${useSupabaseAuth ? 'Supabase Auth' : 'local users table'} · sign in with admin@shaivika.dev and the SEED_PASSWORD you set`,
   );
 } catch (err) {
   await pool.query('ROLLBACK');

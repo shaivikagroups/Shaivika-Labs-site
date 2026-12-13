@@ -106,8 +106,11 @@ Important values:
 
 ```bash
 npm run db:init
-npm run db:seed
+SEED_PASSWORD="pick-a-long-password" npm run db:seed
 ```
+
+The seed takes the demo password from `SEED_PASSWORD` and refuses to run when
+`NODE_ENV=production`.
 
 ### Step 5 – Run
 
@@ -120,9 +123,10 @@ This starts the database, the API and the website together. Open
 
 ### Demo accounts
 
-The seed script (`server/db/seed.js`) sets one shared password for these accounts. Run the
-seed only on a development database with no real data. Never run it on the live site, and
-change the password of every account before you go live.
+The seed script (`server/db/seed.js`) sets one shared password for these accounts, taken
+from `SEED_PASSWORD`. Run the seed only on a development database with no real data. It
+refuses to run when `NODE_ENV=production`. Never point it at the live site, and change the
+password of every account before you go live.
 
 | Email | Role |
 | --- | --- |

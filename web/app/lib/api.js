@@ -1,4 +1,7 @@
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4100/api';
+// Strip a trailing slash so the paths below never become //auth/...
+export const API_URL = (
+  process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4100/api'
+).replace(/\/$/, '');
 
 export class ApiError extends Error {
   constructor(status, message) {
