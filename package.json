@@ -1,0 +1,21 @@
+{
+  "name": "shaivika-labs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SHAIVIKA LABS - public website, secure lab workspace and innovation workspace",
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix web install",
+    "db": "npm --prefix server run dev:db",
+    "db:init": "npm --prefix server run db:init",
+    "db:seed": "npm --prefix server run db:seed",
+    "api": "npm --prefix server run dev",
+    "web": "npm --prefix web run dev",
+    "dev": "concurrently -n db,api,web -c blue,green,magenta \"npm:db\" \"npm:api\" \"npm:web\"",
+    "build": "npm --prefix web run build",
+    "start:api": "npm --prefix server start",
+    "start:web": "npm --prefix web start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

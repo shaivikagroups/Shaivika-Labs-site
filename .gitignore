@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+dist/
+
+# local data and secrets
+server/.env
+server/uploads/
+server/.pglite/
+web/.env.local
+
+# logs and temp
+*.log
+.DS_Store
+Thumbs.db
