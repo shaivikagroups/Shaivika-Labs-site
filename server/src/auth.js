@@ -13,6 +13,7 @@ const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || '';
 const SUPABASE_JWT_SECRET = process.env.SUPABASE_JWT_SECRET || '';
 
 export const ROLES = ['ADMIN', 'RESEARCHER', 'STUDENT', 'COMMUNITY'];
+export const SELF_SIGNUP_ROLES = ['RESEARCHER', 'STUDENT', 'COMMUNITY'];
 
 export const hashPassword = (plain) => bcrypt.hash(plain, 10);
 export const checkPassword = (plain, hash) => bcrypt.compare(plain, hash);
@@ -91,7 +92,7 @@ async function ensureProfile(identity) {
     }
   }
 
-  const role = ROLES.includes(identity.meta.role) ? identity.meta.role : 'COMMUNITY';
+  const role = SELF_SIGNUP_ROLES.includes(identity.meta.role) ? identity.meta.role : 'COMMUNITY';
   const name =
     (identity.meta.name || identity.meta.full_name || '').trim() ||
     (identity.email ? identity.email.split('@')[0] : 'Member');

@@ -7,7 +7,7 @@ const { Pool, types } = pg;
 // Return DATE columns as plain YYYY-MM-DD strings, not timezone-shifted dates.
 types.setTypeParser(1082, (value) => value);
 
-const connectionString =
+const rawConnectionString =
   process.env.DATABASE_URL || 'postgres://postgres:postgres@127.0.0.1:5432/postgres';
 
 // DATABASE_SSL=true forces TLS with a self-signed-friendly setting.
@@ -20,6 +20,21 @@ const ssl =
     : sslSetting === 'false'
       ? false
       : undefined;
+
+// pg-connection-string treats ?sslmode=require as verify-full and overrides
+// ssl.rejectUnauthorized=false, so strip sslmode when DATABASE_SSL=true.
+let connectionString = rawConnectionString;
+if (sslSetting === 'true') {
+  try {
+    const parsed = new URL(rawConnectionString);
+    if (parsed.searchParams.has('sslmode')) {
+      parsed.searchParams.delete('sslmode');
+      connectionString = parsed.toString();
+    }
+  } catch {
+    /* keep raw string if not a standard URL */
+  }
+}
 
 export const pool = new Pool({
   connectionString,

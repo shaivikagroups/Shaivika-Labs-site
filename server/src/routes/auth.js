@@ -8,6 +8,7 @@ import {
   publicUser,
   requireAuth,
   ROLES,
+  SELF_SIGNUP_ROLES,
   signToken,
 } from '../auth.js';
 import { bad, str } from '../helpers.js';
@@ -23,8 +24,6 @@ const authLimit = rateLimit({
   max: 10,
   message: 'Too many sign-in attempts. Please wait 15 minutes and try again.',
 });
-
-const SELF_SIGNUP_ROLES = ['RESEARCHER', 'STUDENT', 'COMMUNITY'];
 
 const supabaseOnly = (res) =>
   res.status(400).json({
